@@ -10,7 +10,7 @@
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
           "with": {
-            "ref": "${{ inputs.patch_sha }}",
+            "ref": "acdef421df9b16b854fd281e20161ac1d138c032",
             "persist-credentials": false,
             "fetch-depth": 0
           }
@@ -20,19 +20,17 @@
           "run": "set -euo pipefail\n[[ \"$PATCH_SHA\" =~ ^[0-9a-f]{40}$ ]]\n[[ \"$BASE_SHA\" =~ ^[0-9a-f]{40}$ ]]\ntest \"$(git rev-parse HEAD)\" = \"$PATCH_SHA\"\ngit merge-base --is-ancestor \"$BASE_SHA\" HEAD\nprintf \"Tested source: %s\\nTarget baseline: %s\\n\" \"$PATCH_SHA\" \"$BASE_SHA\"\nswift --version\nxcodebuild -version",
           "shell": "bash",
           "env": {
-            "PATCH_SHA": "${{ inputs.patch_sha }}",
-            "BASE_SHA": "${{ inputs.base_sha }}"
+            "PATCH_SHA": "acdef421df9b16b854fd281e20161ac1d138c032",
+            "BASE_SHA": "9f6476c514c7264af4a1e61aca2178e9ac0987ba"
           }
         },
         {
           "name": "Test sample model on macOS",
-          "run": "mkdir -p \"$RUNNER_TEMP/sample-harness/Sources\" \"$RUNNER_TEMP/sample-harness/Tests\"\ncp Examples/SwiftCalendarSample/CalendarAuthorization.swift \"$RUNNER_TEMP/sample-harness/Sources/\"\ncp Examples/SwiftCalendarSample/CalendarModel.swift \"$RUNNER_TEMP/sample-harness/Sources/\"\nif [ -f Examples/SwiftCalendarSample/CalendarConfiguration.swift ]; then\n  cp Examples/SwiftCalendarSample/CalendarConfiguration.swift \"$RUNNER_TEMP/sample-harness/Sources/\"\nfi\ncp Examples/SwiftCalendarSample/Tests/*.swift \"$RUNNER_TEMP/sample-harness/Tests/\"\nexport SAMPLE_REPO_PATH=\"$GITHUB_WORKSPACE\"\npython3 - <<'PYCODE'\nimport os\nfrom pathlib import Path\nmanifest = '// swift-tools-version:5.9\\nimport PackageDescription\\n'\nmanifest += 'let package = Package(name: \"SwiftCalendarSample\", platforms: [.macOS(.v14)], dependencies: [\\n'\nmanifest += '.package(path: \"' + os.environ['SAMPLE_REPO_PATH'] + '\"),\\n'\nmanifest += '.package(url: \"https://github.com/google/GTMAppAuth.git\", from: \"5.0.0\")\\n], targets: [\\n'\nmanifest += '.target(name: \"SwiftCalendarSample\", dependencies: [.product(name: \"GoogleAPIClientForREST_Calendar\", package: \"google-api-objectivec-client-for-rest\"), .product(name: \"GTMAppAuth\", package: \"GTMAppAuth\")], path: \"Sources\"),\\n'\nmanifest += '.testTarget(name: \"SwiftCalendarSampleTests\", dependencies: [\"SwiftCalendarSample\"], path: \"Tests\")\\n])\\n'\nPath(os.environ['RUNNER_TEMP'] + '/sample-harness/Package.swift').write_text(manifest)\nPYCODE\ncd \"$RUNNER_TEMP/sample-harness\"\nswift test\n"
+          "run": "mkdir -p \"$RUNNER_TEMP/sample-harness/Sources\" \"$RUNNER_TEMP/sample-harness/Tests\"\ncp Examples/SwiftCalendarSample/CalendarAuthorization.swift \"$RUNNER_TEMP/sample-harness/Sources/\"\ncp Examples/SwiftCalendarSample/CalendarModel.swift \"$RUNNER_TEMP/sample-harness/Sources/\"\nif [ -f Examples/SwiftCalendarSample/CalendarConfiguration.swift ]; then\n  cp Examples/SwiftCalendarSample/CalendarConfiguration.swift \"$RUNNER_TEMP/sample-harness/Sources/\"\nfi\ncp Examples/SwiftCalendarSample/Tests/*.swift \"$RUNNER_TEMP/sample-harness/Tests/\"\nexport SAMPLE_REPO_PATH=\"$GITHUB_WORKSPACE\"\npython3 - <<'PYCODE'\nimport os\nfrom pathlib import Path\nmanifest = '// swift-tools-version:6.0\\nimport PackageDescription\\n'\nmanifest += 'let package = Package(name: \"SwiftCalendarSample\", platforms: [.macOS(.v14)], dependencies: [\\n'\nmanifest += '.package(path: \"' + os.environ['SAMPLE_REPO_PATH'] + '\"),\\n'\nmanifest += '.package(url: \"https://github.com/google/GTMAppAuth.git\", from: \"5.0.0\")\\n], targets: [\\n'\nmanifest += '.target(name: \"SwiftCalendarSample\", dependencies: [.product(name: \"GoogleAPIClientForREST_Calendar\", package: \"google-api-objectivec-client-for-rest\"), .product(name: \"GTMAppAuth\", package: \"GTMAppAuth\")], path: \"Sources\"),\\n'\nmanifest += '.testTarget(name: \"SwiftCalendarSampleTests\", dependencies: [\"SwiftCalendarSample\"], path: \"Tests\")\\n])\\n'\nPath(os.environ['RUNNER_TEMP'] + '/sample-harness/Package.swift').write_text(manifest)\nPYCODE\ncd \"$RUNNER_TEMP/sample-harness\"\nswift test\n"
         }
-      ],
-      "if": "inputs.phase != 'simulator'"
+      ]
     },
     "simulator": {
-      "if": "inputs.phase == 'full' || inputs.phase == 'simulator'",
       "runs-on": "macos-26",
       "strategy": {
         "fail-fast": false,
@@ -47,7 +45,7 @@
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
           "with": {
-            "ref": "${{ inputs.patch_sha }}",
+            "ref": "acdef421df9b16b854fd281e20161ac1d138c032",
             "persist-credentials": false,
             "fetch-depth": 0
           }
@@ -57,8 +55,8 @@
           "run": "set -euo pipefail\n[[ \"$PATCH_SHA\" =~ ^[0-9a-f]{40}$ ]]\n[[ \"$BASE_SHA\" =~ ^[0-9a-f]{40}$ ]]\ntest \"$(git rev-parse HEAD)\" = \"$PATCH_SHA\"\ngit merge-base --is-ancestor \"$BASE_SHA\" HEAD\nprintf \"Tested source: %s\\nTarget baseline: %s\\n\" \"$PATCH_SHA\" \"$BASE_SHA\"\nswift --version\nxcodebuild -version",
           "shell": "bash",
           "env": {
-            "PATCH_SHA": "${{ inputs.patch_sha }}",
-            "BASE_SHA": "${{ inputs.base_sha }}"
+            "PATCH_SHA": "acdef421df9b16b854fd281e20161ac1d138c032",
+            "BASE_SHA": "9f6476c514c7264af4a1e61aca2178e9ac0987ba"
           }
         },
         {
@@ -72,7 +70,6 @@
       ]
     },
     "existing-examples": {
-      "if": "inputs.phase == 'full'",
       "runs-on": "macos-26",
       "strategy": {
         "fail-fast": false,
@@ -89,7 +86,7 @@
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
           "with": {
-            "ref": "${{ inputs.patch_sha }}",
+            "ref": "acdef421df9b16b854fd281e20161ac1d138c032",
             "persist-credentials": false,
             "fetch-depth": 0
           }
@@ -99,8 +96,8 @@
           "run": "set -euo pipefail\n[[ \"$PATCH_SHA\" =~ ^[0-9a-f]{40}$ ]]\n[[ \"$BASE_SHA\" =~ ^[0-9a-f]{40}$ ]]\ntest \"$(git rev-parse HEAD)\" = \"$PATCH_SHA\"\ngit merge-base --is-ancestor \"$BASE_SHA\" HEAD\nprintf \"Tested source: %s\\nTarget baseline: %s\\n\" \"$PATCH_SHA\" \"$BASE_SHA\"\nswift --version\nxcodebuild -version",
           "shell": "bash",
           "env": {
-            "PATCH_SHA": "${{ inputs.patch_sha }}",
-            "BASE_SHA": "${{ inputs.base_sha }}"
+            "PATCH_SHA": "acdef421df9b16b854fd281e20161ac1d138c032",
+            "BASE_SHA": "9f6476c514c7264af4a1e61aca2178e9ac0987ba"
           }
         },
         {
@@ -115,7 +112,7 @@
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
           "with": {
-            "ref": "${{ inputs.patch_sha }}",
+            "ref": "acdef421df9b16b854fd281e20161ac1d138c032",
             "persist-credentials": false,
             "fetch-depth": 0
           }
@@ -125,8 +122,8 @@
           "run": "set -euo pipefail\n[[ \"$PATCH_SHA\" =~ ^[0-9a-f]{40}$ ]]\n[[ \"$BASE_SHA\" =~ ^[0-9a-f]{40}$ ]]\ntest \"$(git rev-parse HEAD)\" = \"$PATCH_SHA\"\ngit merge-base --is-ancestor \"$BASE_SHA\" HEAD\nprintf \"Tested source: %s\\nTarget baseline: %s\\n\" \"$PATCH_SHA\" \"$BASE_SHA\"\nswift --version\nxcodebuild -version",
           "shell": "bash",
           "env": {
-            "PATCH_SHA": "${{ inputs.patch_sha }}",
-            "BASE_SHA": "${{ inputs.base_sha }}"
+            "PATCH_SHA": "acdef421df9b16b854fd281e20161ac1d138c032",
+            "BASE_SHA": "9f6476c514c7264af4a1e61aca2178e9ac0987ba"
           }
         },
         {
@@ -137,32 +134,14 @@
           },
           "run": "set -euo pipefail\npython3 -m venv \"$RUNNER_TEMP/zizmor-env\"\n\"$RUNNER_TEMP/zizmor-env/bin/pip\" install zizmor==1.25.2\n\"$RUNNER_TEMP/zizmor-env/bin/zizmor\" --no-config --no-ignores --no-progress .github/workflows/examples.yml"
         }
-      ],
-      "if": "inputs.phase != 'simulator'"
+      ]
     }
   },
   "on": {
-    "workflow_dispatch": {
-      "inputs": {
-        "patch_sha": {
-          "required": true,
-          "type": "string"
-        },
-        "phase": {
-          "required": true,
-          "default": "model",
-          "type": "choice",
-          "options": [
-            "model",
-            "full",
-            "simulator"
-          ]
-        },
-        "base_sha": {
-          "required": true,
-          "type": "string"
-        }
-      }
+    "push": {
+      "branches": [
+        "codex/calendar749-preflight-20261023"
+      ]
     }
   }
 }
