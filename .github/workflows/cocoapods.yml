@@ -15,9 +15,6 @@ on:
     - 'UnitTests/**'
     - '*.podspec'
     - '.github/workflows/cocoapods.yml'
-  schedule:
-    # Run the first and fifteenth of every month at 6:12 UTC
-    - cron:  '12 6 1,15 * *'
 
 jobs:
   # Test with --no-subspecs because there are so many it takes a really long

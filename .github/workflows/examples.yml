@@ -25,9 +25,6 @@ on:
     - 'Sources/GeneratedServices/Storage/**'
     - 'Sources/GeneratedServices/YouTube/**'
     - '.github/workflows/examples.yml'
-  schedule:
-    # Run the first and fifteenth of every month at 6:22 UTC
-    - cron:  '22 6 1,15 * *'
 
 jobs:
   examples:

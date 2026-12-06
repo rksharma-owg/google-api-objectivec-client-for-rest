@@ -15,9 +15,6 @@ on:
     - 'Package*.swift'
     - 'SwiftPMTests/EmbeddedFrameworkLinkTest/**'
     - '.github/workflows/embedded_framework.yml'
-  schedule:
-    # Run the first and fifteenth of every month at 6:32 UTC
-    - cron:  '32 6 1,15 * *'
 
 permissions:
   contents: read

@@ -23,9 +23,6 @@ on:
     - '!Tools/GenerateCheckedInServices*'
     - 'Package*.swift'
     - '.github/workflows/service_generator.yml'
-  schedule:
-    # Run the first and fifteenth of every month at 6:32 UTC
-    - cron:  '32 6 1,15 * *'
 
 jobs:
   swift:
